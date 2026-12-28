@@ -14,9 +14,8 @@ await mkdir("qr");
 
 execFileSync("bun", ["build", "src/menu.js", "--minify", "--outdir", "docs"], { stdio: "inherit" });
 await copyFile("src/index.html", "docs/index.html");
-// The third picture ends in a black line from the screenshot, so its last 8 columns are left out.
-for (const [name, width, height] of [["1.png", 1414, 2000], ["2.png", 1257, 1779], ["3.png", 1256, 1778]])
-  await sharp(`images/${name}`).extract({ left: 0, top: 0, width, height }).webp({ quality: 88, smartSubsample: true }).toFile(`docs/${name[0]}.webp`);
+for (const name of ["1", "2", "3"])
+  await sharp(`images/${name}.png`).webp({ quality: 92, smartSubsample: true }).toFile(`docs/${name}.webp`);
 const mark = () => sharp("images/logo.png").extract({ left: 163, top: 163, width: 620, height: 620 });
 await mark().resize(256).webp({ quality: 92 }).toFile("docs/logo.webp");
 await sharp("images/logo.png").resize(180).png().toFile("docs/icon.png");

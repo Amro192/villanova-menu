@@ -9,7 +9,7 @@ The page customers see after scanning the QR code: https://amro192.github.io/vil
 
 ## Change the menu
 
-Replace a picture in `images/`, keeping its name. If its size is different, change the size in `build.mjs` and `src/index.html` too. Then run:
+Replace a picture in `images/`, keeping its name. If its size is different, change the size in `src/index.html` too. Then run:
 
 ```sh
 bun install
