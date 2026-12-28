@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "swiper": "^14.5.0"
+  },
+  "name": "villanova-menu",
+  "scripts": {
+    "build": "node build.mjs https://amro192.github.io/villanova-menu/"
+  }
+}
